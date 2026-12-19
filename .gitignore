@@ -1,0 +1,5 @@
+.github
+build/
+.vscode/
+managed_components/
+.DS_Store

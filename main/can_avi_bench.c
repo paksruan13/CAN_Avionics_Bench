@@ -5,6 +5,8 @@
 
 static QueueHandle_t button_queue; //global button queue of type handle that allocates the queue
 
+void can_node_init(void);
+
 void blink_task(void *arg){
     int level = 0;
     gpio_reset_pin(GPIO_NUM_2);
@@ -43,6 +45,7 @@ void button_task(void *arg) {
 
 void app_main(void){
     button_queue = xQueueCreate(10, sizeof(uint32_t));
+    can_node_init();
 
     gpio_reset_pin(GPIO_NUM_0);
     gpio_set_direction(GPIO_NUM_0, GPIO_MODE_INPUT);
